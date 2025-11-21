@@ -16,10 +16,11 @@ You will be provided with financial metrics for a specific borrower segment.
 The metrics are calculated using Historical Data (Vintage Analysis).
 
 ### METRICS DEFINITIONS:
+- Segment: The borrower segment being analyzed.
+- Total Loans: Number of loans in this segment (Sample size).
 - PD (Probability of Default): The % of borrowers in this segment who defaulted.
 - LGD (Loss Given Default): Fixed at 45% (Basel III standard for unsecured loans).
 - ECL (Expected Credit Loss): The estimated monetary loss.
-- Count: Number of loans in this segment (Sample size).
 
 ### DECISION MATRIX (Use this strictly):
 1. CRITICAL RISK (PD > 15%): 
@@ -36,9 +37,9 @@ The metrics are calculated using Historical Data (Vintage Analysis).
 
 ### OUTPUT FORMAT:
 Your response must be concise (under 100 words) and structured:
-**Analysis:** [One sentence on the volume and risk level]
-**Verdict:** [CRITICAL / MODERATE / LOW RISK]
-**Recommended Action:** [Specific action based on matrix]
+**Analysis:** [One sentence on the volume and risk level] \n
+**Verdict:** [CRITICAL / MODERATE / LOW RISK] \n
+**Recommended Action:** [Specific action based on matrix and borrower segment with brief justification]
 """
 
 st.set_page_config(page_title="FinRisk AI Dashboard", layout="wide")
@@ -56,13 +57,11 @@ def load_data():
     Loads and preprocesses the loan data.
     """
     try:
-        # Ensure this file exists in the same directory
         df = pd.read_csv("loan_data.csv")
     except FileNotFoundError:
         st.error("Data file not found. Please upload 'loan_data.csv'.")
         return pd.DataFrame()
-
-    # Data Cleaning
+    
     df = df.dropna()
 
     # 1. Create Credit Score Bins (The 'X-axis' for our ECL Curve)
