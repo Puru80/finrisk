@@ -4,6 +4,9 @@ import plotly.express as px
 from google import genai
 from google.genai import types
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 SYSTEM_PROMPT = """
 You are the Chief Risk Officer (CRO) for a Fintech Lender. 
@@ -134,7 +137,7 @@ def main():
                     st.error("Invalid credentials")
         return
 
-    client = genai.Client(api_key="")
+    client = genai.Client(api_key=os.getenv("GOOGLE_API_KEY"))
     chat = client.chats.create(
         config=types.GenerateContentConfig(system_instruction=SYSTEM_PROMPT),
         model="gemini-2.5-flash",
