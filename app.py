@@ -136,7 +136,7 @@ def main():
                     st.error("Invalid credentials")
         return
 
-    client = genai.Client(api_key=os.getenv("GOOGLE_API_KEY"))
+    client = genai.Client(api_key=st.secrets["GOOGLE_API_KEY"])
     chat = client.chats.create(
         config=types.GenerateContentConfig(system_instruction=SYSTEM_PROMPT),
         model="gemini-2.5-flash",
